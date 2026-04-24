@@ -30,7 +30,7 @@ E-mail: {email_remetente}
 
     mensagem.attach(MIMEText(corpo_email, 'plain'))
 
-    # ✅ ANEXO
+  
     if caminho_arquivo is not None:
         if not caminho_arquivo.name.lower().endswith('.pdf'):
             st.error("Envie apenas arquivos PDF!")
@@ -43,7 +43,7 @@ E-mail: {email_remetente}
         anexo.set_payload(conteudo_arquivo)
         encoders.encode_base64(anexo)
 
-        # 🔥 CORREÇÃO DO NOME DO ARQUIVO
+   
         nome_arquivo = str(Header(caminho_arquivo.name, 'utf-8'))
 
         anexo.add_header(
